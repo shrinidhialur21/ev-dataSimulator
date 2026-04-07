@@ -8,13 +8,15 @@
  */
 
 const { Kafka } = require("kafkajs");
+const {dotenv} = require('dotenv');
+dotenv.config();
 
 // ─────────────────────────────────────────────
 // CONFIG — update before deploying on Condense
 // ─────────────────────────────────────────────
-const KAFKA_BROKER        = "localhost:9092"; // replace with your Condense broker URL
-const TOPIC               = "ev_vehicle_data";
-const PUBLISH_INTERVAL_MS = 5000;            // every 5 seconds
+const KAFKA_BROKER        = process.env.KAFKA_BROKER; // replace with your Condense broker URL
+const TOPIC               =  process.env.KAFKA_TOPIC; //"ev_vehicle_data";
+const PUBLISH_INTERVAL_MS = process.env.PUBLISH_INTERVAL_MS || 5000;           // every 5 seconds
 
 // ─────────────────────────────────────────────
 // ANOMALY INJECTION — flip to true to test alerts
