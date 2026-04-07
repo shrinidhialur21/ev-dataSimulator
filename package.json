@@ -4,9 +4,10 @@
     "description": "EV vehicle data simulator — publishes to Kafka for Condense",
     "main": "simulator.js",
     "scripts": {
-      "start": "node simulator.js"
+        "start": "node simulator.js"
     },
     "dependencies": {
-      "kafkajs": "^2.2.4"
+        "dotenv": "^17.4.1",
+        "kafkajs": "^2.2.4"
     }
-  }
+}
