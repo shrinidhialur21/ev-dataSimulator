@@ -201,8 +201,9 @@ async function main() {
     const payload = buildPayload(t);
 
     await producer.send({
+      
       topic: TOPIC,
-      messages: [{ value: JSON.stringify(payload) }],
+      messages: [{ key:"RJ09GE9007" ,value: JSON.stringify(payload) }],
     });
 
     console.log(
